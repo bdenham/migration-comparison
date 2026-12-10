@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Storefront docs: before and after</title>
+<style>
+  body{margin:0;font:14px sans-serif;display:flex;flex-direction:column;height:100vh}
+  header{padding:8px;display:flex;gap:8px}
+  select{flex:1}
+  main{flex:1;display:flex}
+  iframe{flex:1;border:0;border-left:1px solid #ccc}
+</style>
+<header>
+  <input id="q" placeholder="Filter pages">
+  <select id="sel"></select>
+  <a id="a" target="_blank" rel="noopener">Original</a> <a id="b" target="_blank" rel="noopener">Migrated</a>
+</header>
+<main><iframe id="l"></iframe><iframe id="r"></iframe></main>
+<script>
+const q = document.getElementById("q"), sel = document.getElementById("sel");
+let pairs = [];
+const show = (i) => {
+  const p = pairs[i]; if (!p) return;
+  l.src = a.href = p.original; r.src = b.href = p.migrated;
+  history.replaceState(null, "", "#" + encodeURIComponent(p.title));
+};
+const fill = () => {
+  const t = q.value.toLowerCase();
+  sel.innerHTML = "";
+  pairs.forEach((p, i) => (p.title + p.section).toLowerCase().includes(t) &&
+    sel.add(new Option(p.title, i)));
+  show(sel.value);
+};
+fetch("pairs.json").then(r => r.json()).then(d => { pairs = d; fill(); });
+q.oninput = fill; sel.onchange = () => show(sel.value);
+</script>

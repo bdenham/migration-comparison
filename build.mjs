@@ -1,0 +1,19 @@
+import fs from "node:fs";
+
+const manifest = JSON.parse(fs.readFileSync(
+  "../commerce-storefront/migration/manifest.json", "utf8"));
+const OLD = "https://experienceleague.adobe.com/en/tools/commerce-storefront";
+const NEW = "https://developer-stage.adobe.com/commerce/storefront/";
+
+const route = (p) => p.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "/");
+
+const pairs = manifest.pages.map((p) => ({
+  title: p.url,
+  section: p.devsite.split("/")[0],
+  components: p.components,
+  original: OLD + p.url,
+  migrated: NEW + route(p.devsite),
+}));
+
+fs.writeFileSync("pairs.json", JSON.stringify(pairs, null, 1));
+console.log(`${pairs.length} pairs`);
