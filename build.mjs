@@ -15,5 +15,11 @@ const pairs = manifest.pages.map((p) => ({
   migrated: NEW + route(p.devsite),
 }));
 
+const startIndex = pairs.findIndex((pair) => pair.title === "/get-started/");
+if (startIndex === -1) {
+  throw new Error("Missing starting page: /get-started/");
+}
+pairs.unshift(...pairs.splice(startIndex, 1));
+
 fs.writeFileSync("pairs.json", JSON.stringify(pairs, null, 1));
 console.log(`${pairs.length} pairs`);
