@@ -5,7 +5,8 @@ const manifest = JSON.parse(fs.readFileSync(
 const OLD = "https://experienceleague.adobe.com/en/tools/commerce-storefront";
 const NEW = "https://developer-stage.adobe.com/commerce/storefront/";
 
-const route = (p) => p.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "/");
+// Staged non-index pages return 404 with a trailing slash; index pages need it.
+const route = (p) => p.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
 
 const pairs = manifest.pages.map((p) => ({
   title: p.url,
