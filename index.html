@@ -9,6 +9,7 @@
   iframe{flex:1;border:0;border-left:1px solid #ccc}
 </style>
 <header>
+  <button id="prev">←</button><button id="next">→</button>
   <input id="q" placeholder="Filter pages">
   <select id="sel"></select>
   <a id="a" target="_blank" rel="noopener">Original</a> <a id="b" target="_blank" rel="noopener">Migrated</a>
@@ -31,4 +32,15 @@ const fill = () => {
 };
 fetch("pairs.json").then(r => r.json()).then(d => { pairs = d; fill(); });
 q.oninput = fill; sel.onchange = () => show(sel.value);
+const step = (d) => {
+  const n = sel.selectedIndex + d;
+  if (n < 0 || n >= sel.options.length) return;
+  sel.selectedIndex = n; show(sel.value);
+};
+prev.onclick = () => step(-1); next.onclick = () => step(1);
+document.onkeydown = (e) => {
+  if (e.target === q) return;
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+};
 </script>
