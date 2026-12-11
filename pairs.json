@@ -1,5 +1,14 @@
 [
  {
+  "title": "/get-started/",
+  "section": "developers",
+  "components": [
+   "Diagram"
+  ],
+  "original": "https://experienceleague.adobe.com/en/tools/commerce-storefront/get-started/",
+  "migrated": "https://developer-stage.adobe.com/commerce/storefront/developers/"
+ },
+ {
   "title": "/ai/boilerplate-skills/",
   "section": "developers",
   "components": [],
@@ -2747,15 +2756,6 @@
   "components": [],
   "original": "https://experienceleague.adobe.com/en/tools/commerce-storefront/get-started/first-change/",
   "migrated": "https://developer-stage.adobe.com/commerce/storefront/developers/getting-started/first-change"
- },
- {
-  "title": "/get-started/",
-  "section": "developers",
-  "components": [
-   "Diagram"
-  ],
-  "original": "https://experienceleague.adobe.com/en/tools/commerce-storefront/get-started/",
-  "migrated": "https://developer-stage.adobe.com/commerce/storefront/developers/"
  },
  {
   "title": "/get-started/run-locally/",
